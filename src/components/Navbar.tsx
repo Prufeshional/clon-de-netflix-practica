@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 interface NavbarProps {
 avatarSrc?: string;
@@ -9,10 +11,10 @@ onSearchChange?: (query: string) => void;
 }
 
 const NAV_LINKS = [
-{ label: "Inicio", href: "#" },
-{ label: "Series", href: "#series" },
-{ label: "Películas", href: "#peliculas" },
-{ label: "Tendencias", href: "#tendencias" },
+{ label: "Inicio", href: "/" },
+{ label: "Series", href: "/series" },
+{ label: "Películas", href: "/peliculas" },
+{ label: "Tendencias", href: "/tendencias" },
 ];
 
 const NOTIFICATIONS = [
@@ -37,6 +39,7 @@ avatarSrc = "/images/avatar.jpg",
 profileName = "Mario",
 onSearchChange,
 }: NavbarProps) {
+const pathname = usePathname();
 const [scrolled, setScrolled] = useState(false);
 const [searchOpen, setSearchOpen] = useState(false);
 const [searchQuery, setSearchQuery] = useState("");
@@ -90,8 +93,8 @@ return (
     <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-10">
         {/* Izquierda: Logo + navegación */}
         <div className="flex items-center gap-8">
-        <a
-            href="#"
+        <Link
+            href="/"
             className="flex shrink-0 items-center gap-2.5 text-lg font-extrabold tracking-tight text-white"
         >
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-red-900 text-xs font-black text-red-100 ring-1 ring-red-500/40">
@@ -100,28 +103,35 @@ return (
             <span>
             pagina<span className="text-red-400">-netfli</span>
             </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
-            {NAV_LINKS.map((link, index) => (
-            <a
+            {NAV_LINKS.map((link) => {
+            const isActive =
+                link.href === "/"
+                ? pathname === "/"
+                : link.href !== "/#tendencias" && pathname === link.href;
+
+            return (
+                <Link
                 key={link.label}
                 href={link.href}
                 className={`transition ${
-                index === 0
+                    isActive
                     ? "font-semibold text-red-300 hover:text-red-200"
                     : "hover:text-white"
                 }`}
-            >
+                >
                 {link.label}
-            </a>
-            ))}
+                </Link>
+            );
+            })}
         </nav>
         </div>
 
         {/* Derecha: Lupa, campana y perfil con menú */}
         <div className="flex items-center gap-3 sm:gap-4">
-        {/* Lupa / Buscador expandible */}
+          {/* Lupa / Buscador expandible */}
         <div className="flex items-center">
             {searchOpen ? (
             <div className="flex items-center gap-2 rounded-full border border-red-500/40 bg-[#0e1629]/95 px-3 py-1.5">
@@ -226,7 +236,10 @@ return (
                 </div>
                 <ul className="divide-y divide-slate-800/80">
                 {NOTIFICATIONS.map((item) => (
-                    <li key={item.id} className="px-4 py-3 text-left transition hover:bg-white/[0.03]">
+                    <li
+                    key={item.id}
+                    className="px-4 py-3 text-left transition hover:bg-white/[0.03]"
+                    >
                     <div className="flex items-center justify-between gap-2">
                         <p className="text-xs font-semibold text-white">
                         {item.title}
@@ -282,7 +295,11 @@ return (
                 strokeWidth="2"
                 aria-hidden="true"
             >
-                <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                d="m6 9 6 6 6-6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                />
             </svg>
             </button>
 
@@ -290,7 +307,9 @@ return (
             <div className="absolute right-0 mt-2 w-52 overflow-hidden rounded-xl border border-red-900/70 bg-[#0e1629]/98 py-1.5 shadow-2xl backdrop-blur-md">
                 <div className="border-b border-slate-800 px-4 py-2">
                 <p className="text-xs font-bold text-white">{profileName}</p>
-                <p className="text-[11px] text-slate-400">Administrar perfiles</p>
+                <p className="text-[11px] text-slate-400">
+                    Administrar perfiles
+                </p>
                 </div>
                 <a
                 href="#mi-lista"
