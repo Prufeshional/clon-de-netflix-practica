@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import FeaturedRow from "@/components/FeaturedRow";
 import HeroBillboard from "@/components/HeroBillboard";
+import MediaModal from "@/components/MediaModal";
 import MediaRow from "@/components/MediaRow";
 import Navbar from "@/components/Navbar";
 import type { MediaItem } from "@/data/catalog";
@@ -22,6 +24,7 @@ tvItems,
 const [searchQuery, setSearchQuery] = useState("");
 const [searchResults, setSearchResults] = useState<MediaItem[]>([]);
 const [isSearching, setIsSearching] = useState(false);
+const [selectedItem, setSelectedItem] = useState<MediaItem | null>(null);
 
 const trimmed = searchQuery.trim();
 const showResults = trimmed.length >= 2;
@@ -66,7 +69,7 @@ const handleSearchChange = (value: string) => {
 };
 
 return (
-    <main className="min-h-screen bg-[#070b14] pb-16 text-slate-100">
+    <main className="min-h-screen bg-[#070b14] text-slate-100">
     <Navbar onSearchChange={handleSearchChange} />
 
     {showResults ? (
@@ -83,6 +86,7 @@ return (
             id="resultados-busqueda"
             title="Resultados"
             items={searchResults}
+            onSelect={setSelectedItem}
             />
         ) : (
             !isSearching && (
@@ -96,11 +100,39 @@ return (
         <>
         <HeroBillboard item={featured} />
         <div className="relative z-20 -mt-10 space-y-4">
-            <MediaRow id="tendencias" title="Tendencias" items={trendingItems} />
-            <MediaRow id="peliculas" title="Películas" items={movieItems} />
-            <MediaRow id="series" title="Series" items={tvItems} />
+            <FeaturedRow
+            id="destacadas"
+            title="Películas destacadas"
+            items={movieItems}
+            onSelect={setSelectedItem}
+            />
+            <MediaRow
+            id="tendencias"
+            title="Tendencias"
+            items={trendingItems}
+            onSelect={setSelectedItem}
+            />
+            <MediaRow
+            id="peliculas"
+            title="Películas"
+            items={movieItems}
+            onSelect={setSelectedItem}
+            />
+            <MediaRow
+            id="series"
+            title="Series"
+            items={tvItems}
+            onSelect={setSelectedItem}
+            />
         </div>
         </>
+    )}
+
+    {selectedItem && (
+        <MediaModal
+        item={selectedItem}
+        onClose={() => setSelectedItem(null)}
+        />
     )}
     </main>
 );

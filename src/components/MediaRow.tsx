@@ -16,7 +16,8 @@ const trackRef = useRef<HTMLDivElement>(null);
 const slide = (direction: "prev" | "next") => {
     const el = trackRef.current;
     if (!el) return;
-    const delta = direction === "next" ? el.clientWidth * 0.75 : -el.clientWidth * 0.75;
+    const delta =
+      direction === "next" ? el.clientWidth * 0.75 : -el.clientWidth * 0.75;
     el.scrollBy({ left: delta, behavior: "smooth" });
 };
 
@@ -48,14 +49,14 @@ return (
 
     <div
         ref={trackRef}
-        className="no-scrollbar flex gap-4 overflow-x-auto pb-2 scroll-smooth"
->
+        className="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2"
+    >
         {items.map((item) => (
         <button
             key={item.id}
             type="button"
             onClick={() => onSelect?.(item)}
-            className="group relative aspect-video w-64 shrink-0 overflow-hidden rounded-xl border border-slate-800/90 bg-[#0e1629] text-left transition duration-300 hover:-translate-y-1 hover:border-red-600/60 sm:w-72"
+            className="group relative aspect-video w-64 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-slate-800/90 bg-[#0e1629] text-left transition duration-300 hover:-translate-y-1 hover:border-red-600/60 sm:w-72"
         >
             <div
             className="absolute inset-0 bg-cover bg-center opacity-65 transition duration-500 group-hover:scale-105 group-hover:opacity-80"
