@@ -6,6 +6,7 @@ import MediaModal from "@/components/MediaModal";
 import MediaRow from "@/components/MediaRow";
 import Navbar from "@/components/Navbar";
 import type { MediaItem } from "@/data/catalog";
+import Footer from "./Footer";
 
 interface ExtraRow {
 id: string;
@@ -60,6 +61,7 @@ return (
         onClose={() => setSelectedItem(null)}
         />
     )}
+    <Footer />
     </main>
 );
 }

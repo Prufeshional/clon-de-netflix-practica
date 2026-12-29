@@ -7,6 +7,7 @@ import MediaModal from "@/components/MediaModal";
 import MediaRow from "@/components/MediaRow";
 import Navbar from "@/components/Navbar";
 import type { MediaItem } from "@/data/catalog";
+import Footer from "@/components/Footer";
 
 interface HomeClientProps {
 featured: MediaItem;
@@ -105,6 +106,8 @@ return (
             title="Películas destacadas"
             items={movieItems}
             onSelect={setSelectedItem}
+            autoPlay
+            paused={Boolean(selectedItem)}
             />
             <MediaRow
             id="tendencias"
@@ -134,6 +137,8 @@ return (
         onClose={() => setSelectedItem(null)}
         />
     )}
+    <Footer />
     </main>
+    
 );
 }

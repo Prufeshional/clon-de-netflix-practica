@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -35,7 +36,7 @@ const NOTIFICATIONS = [
 ];
 
 export default function Navbar({
-avatarSrc = "/images/avatar.jpg",
+avatarSrc = "/para-practica.jpg",
 profileName = "Mario",
 onSearchChange,
 }: NavbarProps) {
@@ -274,11 +275,13 @@ return (
             className="group flex items-center gap-1.5 rounded-full py-0.5 pl-0.5 pr-1.5 transition hover:bg-[#0e1629]"
             >
             {!avatarError ? (
-                <img
+                <Image
                 src={avatarSrc}
                 alt={`Foto de perfil de ${profileName}`}
+                width={32}
+                height={32}
                 onError={() => setAvatarError(true)}
-                className="h-8 w-8 rounded-md border border-red-500/40 object-cover"
+                className="h-8 w-8 rounded-md border border-red-500/40 object-cover object-top"
                 />
             ) : (
                 <span className="flex h-8 w-8 items-center justify-center rounded-md border border-red-500/40 bg-red-950/80 text-xs font-bold text-red-200">
